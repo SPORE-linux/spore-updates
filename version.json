@@ -4,6 +4,6 @@
   "branch": "main",
   "restart_bar": true,
   "restart_notifyd": true,
-  "changelog_ru": "• Патч 0.0.3.3: исправлено зависание D-Bus при завершении обновления и очистка кэша",
-  "changelog_en": "• Patch 0.0.3.3: fixed D-Bus hang on update completion and cache cleanup"
+  "changelog_ru": "• Патч 0.0.3.3: добавлены новые официальные обои «Звёздная ночь» и исправлена навигация в Календаре",
+  "changelog_en": "• Patch 0.0.3.3: added new official Starlight wallpaper and simplified Calendar header"
 }

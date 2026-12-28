@@ -18,6 +18,7 @@ OFFICIAL_WALLS = [
     ("/opt/spore/wallpapers/official/11-horizon.jpg", tr("Горизонт")),
     ("/opt/spore/wallpapers/official/12-serenity.jpg", tr("Безмятежность")),
     ("/opt/spore/wallpapers/official/13-twilight.jpg", tr("Сумерки")),
+    ("/opt/spore/wallpapers/official/14-starlight.png", tr("Звёздная ночь")),
 ]
 
 DYN_PRESETS = [
