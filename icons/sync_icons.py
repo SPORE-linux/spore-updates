@@ -7,6 +7,10 @@ BASE_SRC = "/opt/spore/icons"
 THEME_BASE = os.path.expanduser("~/.local/share/icons/spore")
 
 MAP = {
+    "apps/utilities-system-monitor.svg": (
+        ("apps",),
+        ("utilities-system-monitor", "org.xfce.taskmanager", "xfce4-taskmanager"),
+    ),
     "emblems/emblem-documents.svg": (("emblems",), ("emblem-documents",)),
     "emblems/emblem-downloads.svg": (("emblems",), ("emblem-downloads",)),
     "emblems/emblem-new.svg": (("emblems",), ("emblem-new",)),

@@ -1,9 +1,9 @@
 {
-  "version": "0.0.3.3",
+  "version": "0.0.3.4",
   "codename": "Lichen",
   "branch": "main",
   "restart_bar": true,
   "restart_notifyd": true,
-  "changelog_ru": "• Патч 0.0.3.3: добавлены новые официальные обои «Звёздная ночь» и исправлена навигация в Календаре",
-  "changelog_en": "• Patch 0.0.3.3: added new official Starlight wallpaper and simplified Calendar header"
+  "changelog_ru": "• Патч 0.0.3.4: добавлена авторская иконка Диспетчера задач и исправлена работа GUI-апдейтера",
+  "changelog_en": "• Patch 0.0.3.4: added custom Task Manager icon and fixed GUI updater responsiveness"
 }
