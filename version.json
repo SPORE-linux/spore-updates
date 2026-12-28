@@ -1,0 +1,9 @@
+{
+  "version": "0.0.3.1",
+  "codename": "Lichen",
+  "branch": "main",
+  "restart_bar": true,
+  "restart_notifyd": true,
+  "changelog_ru": "• Патч 0.0.3.1: исправлено отображение заполненной корзины и обновление кэша иконок",
+  "changelog_en": "• Patch 0.0.3.1: fixed full trash icon rendering and icon cache sync"
+}
