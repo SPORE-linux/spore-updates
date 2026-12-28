@@ -1,30 +1,35 @@
 <div align="center">
 
-  <h1>SPORE</h1>
-  <p><b>Lightweight Void Linux. Native desktop aesthetics.</b></p>
+<img src=".github/assets/logo.png" width="84" height="84" alt="SPORE OS Updates">
 
-  <p>
-    <sub>Core system repository, ISO builder profiles, and native GTK3 &amp; Cairo desktop ecosystem.</sub>
-  </p>
+# SPORE OS — OTA Updates Channel
 
-  <br>
+### Official rolling patches, hotfixes, and system updates for SPORE OS
 
-  <p>
-    <b>Status:</b> In active development &nbsp;&bull;&nbsp;
-    <b>Upcoming release:</b> 0.0.3 Alpha (January 2027 or earlier)
-  </p>
-
-  <br>
+![Channel](https://shields.io)
+![Latest Patch](https://shields.io)
+![License](https://shields.io)
 
 </div>
 
-## Architecture
+---
 
-* **Base:** Void Linux (`x86_64`) with `runit` init system (~550 MB idle RAM)
-* **Desktop Environment:** Native UI stack built from scratch in Python, GTK3, and Cairo
-* **Visual System:** Real-time adaptive color engine synchronized with desktop wallpapers
-* **Updates:** Weekly rolling updates and dedicated native applications
+## Purpose
+
+This repository serves as the **live OTA update source** for **SPORE OS**. Instead of waiting for full ISO rebuilds, incremental patches, UI refinements, icon fixes, and security updates are published here and delivered directly to installed systems.
+
+- **Main Release Repository:** [`SPORE-linux/SPORE-OS-Alpha-0.0.3`](https://github.com)
+- **Update Configuration:** `/etc/spore/update.json`
+
+## Manual Check & Update
+
+To check for available updates or launch the graphical updater on SPORE OS:
+
+```bash
+python3 /opt/spore/update/spore-update.py --check
+python3 /opt/spore/update/spore-update-gui.py
+```
 
 ## License
 
-Open-source software. Built by **SPORE-linux**.
+Protected under the same **Source-Available Personal Use License** ([LICENSE](LICENSE)) as the main SPORE OS repository.

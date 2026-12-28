@@ -1,0 +1,30 @@
+SPORE OS Source-Available Personal Use License
+Copyright (c) 2026 SPORE-linux. All rights reserved.
+
+1. GRANT OF RIGHTS (PERSONAL USE ONLY)
+Permission is hereby granted, free of charge, to any individual to view, clone,
+study, and run this software and its custom visual assets solely for personal,
+non-commercial use on their own personal devices.
+
+2. RESTRICTIONS
+You are strictly prohibited from:
+- Distributing, publishing, or packaging this codebase or its components as part
+  of another Linux distribution, operating system, or derivative distro.
+- Using any part of the source code, custom SVG icons, cursors, or desktop shell
+  components for commercial purposes or paid products.
+- Using the name "SPORE OS", "SPORE-linux", or the official logos/branding to
+  promote derivative or third-party builds without explicit written permission
+  from the author.
+
+3. THIRD-PARTY & PUBLIC DOMAIN ASSETS
+- Photographic wallpapers located in `wallpapers/official/` are sourced from
+  open/public-domain collections (CC0 / Unsplash) and remain subject to their
+  respective open terms.
+- All custom Python/GTK3/Cairo source code, custom SVG icons (`icons/`), and
+  custom cursor themes (`full cursor/`) are the exclusive intellectual property
+  of SPORE-linux.
+
+4. DISCLAIMER
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
