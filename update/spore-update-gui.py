@@ -30,38 +30,6 @@ progressbar trough { background: #232730; border-radius: 99px; min-height: 6px; 
 progressbar progress { background: #a3e635; border-radius: 99px; }
 """
 
-import math, random
-
-class LichenSparks(Gtk.DrawingArea):
-    def __init__(self):
-        super().__init__()
-        self.set_can_focus(False)
-        self.pts = [self._new(random.random()) for _ in range(8)]
-        self.connect("draw", self._draw)
-        GLib.timeout_add(33, self._tick)
-
-    def _new(self, lf=0.0):
-        return [random.uniform(0.25, 0.43), random.uniform(0.12, 0.20), random.uniform(0.0012, 0.0026), random.uniform(0, 6.28), random.uniform(1.8, 3.0), lf]
-
-    def _tick(self):
-        for pt in self.pts:
-            pt[1] -= pt[2]; pt[3] += 0.07; pt[5] += 0.014
-            if pt[5] >= 1.0 or pt[1] < 0.03:
-                pt[:] = self._new(0.0)
-        self.queue_draw()
-        return True
-
-    def _draw(self, w, cr):
-        W, H = w.get_allocated_width(), w.get_allocated_height()
-        for x, y, _, ph, sz, lf in self.pts:
-            a = 0.95 * min(1.0, lf / 0.18) * max(0.0, 1.0 - max(0.0, (lf - 0.35) / 0.65))
-            if a <= 0.01: continue
-            px, py, r = x * W + math.sin(ph) * 2.5, y * H, sz * (1.0 - 0.25 * lf)
-            cr.set_source_rgba(0.75, 0.95, 0.39, a)
-            cr.move_to(px, py - r * 1.5); cr.curve_to(px, py, px, py, px + r * 1.5, py)
-            cr.curve_to(px, py, px, py, px, py + r * 1.5); cr.curve_to(px, py, px, py, px - r * 1.5, py)
-            cr.curve_to(px, py, px, py, px, py - r * 1.5); cr.fill()
-        return False
 class UpdateWindow(Gtk.Window):
     def __init__(self):
         super().__init__(title="System Update")
@@ -77,12 +45,8 @@ class UpdateWindow(Gtk.Window):
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.add(root)
-
-        tb = Gtk.EventBox()
-        tb.connect("button-press-event", lambda _w, e: self.begin_move_drag(e.button, int(e.x_root), int(e.y_root), e.time) if e.button == 1 else None)
         tbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         tbox.get_style_context().add_class("topbar")
-
         seg = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
         seg.get_style_context().add_class("seg-box")
         self.tab_sp = Gtk.Button(label="SPORE OS"); self.tab_sp.get_style_context().add_class("seg-btn"); self.tab_sp.get_style_context().add_class("active")
@@ -92,10 +56,13 @@ class UpdateWindow(Gtk.Window):
         seg.pack_start(self.tab_sp, False, False, 0); seg.pack_start(self.tab_vd, False, False, 0)
         tbox.pack_start(seg, False, False, 0)
 
+        drag = Gtk.EventBox()
+        drag.connect("button-press-event", lambda _w, e: self.begin_move_drag(e.button, int(e.x_root), int(e.y_root), e.time) if e.button == 1 else None)
+        tbox.pack_start(drag, True, True, 0)
+
         btn_x = Gtk.Button(label="✕"); btn_x.set_valign(Gtk.Align.CENTER); btn_x.set_size_request(32, 32); btn_x.get_style_context().add_class("win-btn")
         btn_x.connect("clicked", lambda *_: Gtk.main_quit())
-        tbox.pack_end(btn_x, False, False, 0)
-        tb.add(tbox); root.pack_start(tb, False, False, 0)
+        tbox.pack_end(btn_x, False, False, 0); root.pack_start(tbox, False, False, 0)
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         body.set_margin_top(4); body.set_margin_bottom(20); body.set_margin_start(18); body.set_margin_end(18)
         root.pack_start(body, True, True, 0)
@@ -103,7 +70,6 @@ class UpdateWindow(Gtk.Window):
         self.stack = Gtk.Stack(); self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE); self.stack.set_transition_duration(180)
         body.pack_start(self.stack, True, True, 0)
 
-        # --- Вкладка 1: SPORE OS ---
         c1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10); c1.get_style_context().add_class("card")
         r1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         self.lbl_sp_title = Gtk.Label(xalign=0); self.lbl_sp_title.get_style_context().add_class("h1")
@@ -119,9 +85,7 @@ class UpdateWindow(Gtk.Window):
         self.btn_sp_upd.get_style_context().add_class("btn-primary"); self.btn_sp_upd.set_sensitive(False)
         self.btn_sp_upd.connect("clicked", lambda *_: self.install_spore())
         b1.pack_start(self.btn_chk1, False, False, 0); b1.pack_end(self.btn_sp_upd, False, False, 0); c1.pack_end(b1, False, False, 0)
-        ov1 = Gtk.Overlay(); ov1.add(c1); spk = LichenSparks(); ov1.add_overlay(spk); ov1.set_overlay_pass_through(spk, True); self.stack.add_named(ov1, "spore")
-
-        # --- Вкладка 2: Void Linux ---
+        self.stack.add_named(c1, "spore")
         c2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10); c2.get_style_context().add_class("card")
         r2 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         lbl_v = Gtk.Label(label="Void Linux • База и пакеты" if self.ru else "Void Linux • Core & Packages", xalign=0); lbl_v.get_style_context().add_class("h1")
